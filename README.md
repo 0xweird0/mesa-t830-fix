@@ -18,6 +18,8 @@ Download the file for your distro from [Releases](../../releases/latest):
 | Arch Linux ARM, Fedora 44 | `mesa-t830-glibc.tar.xz` | No |
 | Alpine 3.25 | `mesa-t830-musl.tar.xz` | Only a short test |
 
+It is unpacked with `xz`. If that is missing: `sudo apt install xz-utils`
+
 ```
 sudo tar xJf mesa-t830-glibc.tar.xz -C /
 sudo sh /opt/mesa-t830/setup.sh on
