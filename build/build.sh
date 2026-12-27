@@ -28,7 +28,7 @@ fi
 	ninja -C native install
 }
 
-meson setup $KIND mesa-$V --cross-file "$H/cross-$KIND.txt" --prefix=/opt/mesa-t830 --libdir=lib \
+meson setup $KIND mesa-$V --cross-file "$H/cross-$KIND.txt" --prefix=/usr/lib/mt830 --libdir=lib \
 	--buildtype=release -Db_ndebug=true -Dstrip=true -Dplatforms=x11,wayland \
 	-Dgallium-drivers=panfrost,softpipe -Dvulkan-drivers= -Dglx=dri -Dglvnd=$GLVND \
 	-Degl=enabled -Dgbm=enabled -Dgles1=enabled -Dgles2=enabled -Dopengl=true -Dvideo-codecs= \
@@ -36,15 +36,15 @@ meson setup $KIND mesa-$V --cross-file "$H/cross-$KIND.txt" --prefix=/opt/mesa-t
 	-Dvalgrind=disabled -Dlibunwind=disabled -Dlmsensors=disabled -Dgallium-va=disabled
 DESTDIR=$PWD/out-$KIND ninja -C $KIND install
 
-O=out-$KIND/opt/mesa-t830; S=pack-$KIND; D=$S/opt/mesa-t830
+O=out-$KIND/usr/lib/mt830; S=pack-$KIND; D=$S/usr/lib/mt830
 rm -rf $S; mkdir -p $D/lib/gbm $D/share/drirc.d
 cp -a $O/lib/*.so.* $O/lib/libgallium-*.so $D/lib/
 cp -a $O/lib/gbm/. $D/lib/gbm/
 cp $O/share/drirc.d/* $D/share/drirc.d/
 cp "$H/setup.sh" mesa-$V/docs/license.rst $D/
-echo "Mesa $V for the Mali-T830, build 1, $KIND" > $D/VERSION
+echo "Mesa $V for the Mali-T830, build 2, $KIND" > $D/VERSION
 find $S -type d -exec chmod 755 {} +
 find $S -type f -exec chmod 644 {} +
 chmod 755 $D/setup.sh; find $D/lib -name '*.so*' -type f -exec chmod 755 {} +
 tar -C $S --owner=0 --group=0 --numeric-owner --sort=name --mtime='2026-12-27 00:00 UTC' \
-	-cf - opt/mesa-t830 | xz -6 > mesa-t830-$KIND.tar.xz
+	-cf - usr/lib/mt830 | xz -6 > mesa-t830-$KIND.tar.xz

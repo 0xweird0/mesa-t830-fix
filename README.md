@@ -22,16 +22,19 @@ It is unpacked with `xz`. If that is missing: `sudo apt install xz-utils`
 
 ```
 sudo tar xJf mesa-t830-glibc.tar.xz -C /
-sudo sh /opt/mesa-t830/setup.sh on
+sudo sh /usr/lib/mt830/setup.sh on
 ```
 
 Restart. Now all programs use it, but not Flatpak and Snap apps: they bring their own Mesa.
 
 | Command | What |
 |---|---|
-| `sh /opt/mesa-t830/setup.sh` | Is it on? Which version? |
-| `sudo sh /opt/mesa-t830/setup.sh off` | Back to the Mesa of your distro |
-| `sudo rm -r /opt/mesa-t830` | Remove it, after `off` |
+| `sh /usr/lib/mt830/setup.sh` | Is it on? Which version? |
+| `sudo sh /usr/lib/mt830/setup.sh off` | Back to the Mesa of your distro |
+| `sudo rm -r /usr/lib/mt830` | Remove it, after `off` |
+
+The first release was in `/opt/mesa-t830`, where web pages in GNOME Web could not use it. Install
+this one over it, restart, then `sudo rm -r /opt/mesa-t830`.
 
 It is in its own folder, so the Mesa of your distro stays and updates do not overwrite it. It
 needs 64-bit ARM and glibc 2.38 or newer. The only GPU driver in it is `panfrost`.
