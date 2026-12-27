@@ -1,0 +1,47 @@
+--- a/src/panfrost/compiler/midgard/midgard_ra.c	2026-12-24 03:19:32.286439249 +0200
++++ b/src/panfrost/compiler/midgard/midgard_ra.c	2026-12-24 03:19:32.300185918 +0200
+@@ -1208,6 +1208,33 @@
+    return lcra_get_best_spill_node(l);
+ }
+ 
++/* With interpipe register aliasing, load/store and texture inputs share
++ * r26/r27. If nothing is left to spill in the class that failed, the registers
++ * may be held by the other class, so try to spill from there instead. */
++
++static signed
++mir_choose_aliased_spill_node(compiler_context *ctx, struct lcra_state *l)
++{
++   unsigned failed_class = l->spill_class;
++
++   if (!(ctx->quirks & MIDGARD_INTERPIPE_REG_ALIASING))
++      return -1;
++
++   if (failed_class == REG_CLASS_TEXR)
++      l->spill_class = REG_CLASS_LDST;
++   else if (failed_class == REG_CLASS_LDST)
++      l->spill_class = REG_CLASS_TEXR;
++   else
++      return -1;
++
++   signed node = mir_choose_spill_node(ctx, l);
++
++   if (node == -1)
++      l->spill_class = failed_class;
++
++   return node;
++}
++
+ /* Once we've chosen a spill node, spill it */
+ 
+ static void
+@@ -1489,6 +1516,10 @@
+    do {
+       if (spilled) {
+          signed spill_node = mir_choose_spill_node(ctx, l);
++
++         if (spill_node == -1)
++            spill_node = mir_choose_aliased_spill_node(ctx, l);
++
+          unsigned uniforms = ctx->info->fau.count / 4;
+ 
+          /* It's a lot cheaper to demote uniforms to get more

@@ -1,0 +1,22 @@
+[binaries]
+c = ['clang-19', '--target=aarch64-alpine-linux-musl', '--sysroot=/sysroot']
+cpp = ['clang++-19', '--target=aarch64-alpine-linux-musl', '--sysroot=/sysroot']
+c_ld = 'lld'
+cpp_ld = 'lld'
+ar = 'llvm-ar-19'
+strip = 'llvm-strip-19'
+pkg-config = 'pkgconf'
+[built-in options]
+c_args = ['-mcpu=cortex-a53']
+cpp_args = ['-mcpu=cortex-a53']
+c_link_args = ['-static-libgcc']
+cpp_link_args = ['-static-libgcc', '-static-libstdc++']
+[properties]
+sys_root = '/sysroot'
+pkg_config_libdir = '/sysroot/usr/lib/pkgconfig:/sysroot/usr/share/pkgconfig'
+needs_exe_wrapper = true
+[host_machine]
+system = 'linux'
+cpu_family = 'aarch64'
+cpu = 'cortex-a53'
+endian = 'little'

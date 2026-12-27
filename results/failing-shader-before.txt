@@ -1,0 +1,1489 @@
+ERROR: Failed to choose spill node
+block0: {
+	LD_ATTR.s32 10.u32.xyzw, _, _, _, _
+
+	vadd.LSR r10.u32.xyz, 10.u32.xwy, #vec3(10, 9, 10)
+
+	vadd.AND 11.u32.xyzw, 10.u32.zxwy, #vec4(0xFF, 0x3FF, 0x1FF, 0x3FF)
+
+	vmul.MOV R24.u32.x, 11.u32.y
+	sadd.MOV R24.u32.y, r10.u32.x
+	vadd.MOV r11.u32.xy, R24.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV r11.u32.zw, #0
+
+	vmul.MOV r12.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 13.u32.xyzw, r11.u32.xyzw /* no spill */
+
+	TEX 0.i32.xyz, _, 13.i32.xyz, r12.i32.xxx, _
+
+	vmul.MOV r13.i32.xyz, 0.i32.xyz /* no spill */
+
+	vmul.AND 14.u32.xyz, r13.u32.xxz, #vec3(0x3FFFFF, 0x7F, 0x3FF)
+	vadd.SHL r14.i32.x, 14.i32.y, #3
+
+	sadd.LSR r14.u32.y, 14.u32.x, #7
+	vadd.MOV 15.u32.xy, r14.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV 15.u32.zw, #0
+
+	vmul.MOV r15.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 16.u32.xyzw, 15.u32.xyzw /* no spill */
+
+	TEX r0.f32.xyw, _, 16.i32.xyw, r15.i32.xxx, _
+
+	vmul.MOV r16.f32.xyw, r0.f32.xyw /* no spill */
+
+	ST.128 _, r16.u32.xyw, _, _, _ /* no spill */
+
+	vmul.ADD 17.i32.xyzw, r14.i32.xyxy, #vec4(1, 0, 3, 0)
+	vadd.MOV r17.u32.xy, 17.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV r17.u32.zw, #0
+
+	vmul.MOV 18.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV r18.u32.xyzw, r17.u32.xyzw /* no spill */
+
+	TEX 1.f32.xyw, _, r18.i32.xyw, 18.i32.xxx, _
+
+	vmul.MOV 19.f32.xyw, 1.f32.xyw /* no spill */
+
+	vadd.MOV r19.u32.xy, 17.u32.zw
+	smul.MOV 12.u32.x, #0
+	lut.MOV r19.u32.zw, #0
+
+	vmul.MOV 20.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV r20.u32.xyzw, r19.u32.xyzw /* no spill */
+
+	TEX r1.f32.xyw, _, r20.i32.xyw, 20.i32.xxx, _
+
+	vmul.MOV 21.f32.xyw, r1.f32.xyw /* no spill */
+
+	vmul.ADD r21.i32.xyzw, r14.i32.xyxy, #vec4(4, 0, 5, 0)
+	vadd.MOV 22.u32.xy, r21.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV 22.u32.zw, #0
+
+	vmul.MOV r22.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 23.u32.xyzw, 22.u32.xyzw /* no spill */
+
+	TEX 2.f32.xy, _, 23.i32.xy, r22.i32.xx, _
+
+	vmul.MOV r23.f32.xy, 2.f32.xy /* no spill */
+
+	vadd.MOV 24.u32.xy, r21.u32.zw
+	smul.MOV 12.u32.x, #0
+	lut.MOV 24.u32.zw, #0
+
+	vmul.MOV r24.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 25.u32.xyzw, 24.u32.xyzw /* no spill */
+
+	TEX r2.f32.xy, _, 25.i32.xy, r24.i32.xx, _
+
+	vmul.MOV r25.f32.xy, r2.f32.xy /* no spill */
+
+	vadd.ASR 26.i32.xyz, 10.i32.zzz, #vec3(24, 16, 8)
+
+	vadd.AND r26.u32.xyzw, 26.u32.yzyy, #vec4(0xFF, 0xFF, 0xFF, 0x1)
+
+	vmul.ADD R24.i32.xy, r14.i32.xy, #vec2(7, 0)
+	vadd.MOV 27.u32.xy, R24.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV 27.u32.zw, #0
+
+	vmul.MOV r27.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 28.u32.xyzw, 27.u32.xyzw /* no spill */
+
+	TEX 3.f32.xy, _, 28.i32.xy, r27.i32.xx, _
+
+	vmul.MOV r28.f32.xy, 3.f32.xy /* no spill */
+
+	vadd.SHL 29.i32.xy, 11.i32.zx, #1
+
+	vmul.MOV r29.u32.x, 29.u32.x
+	sadd.MOV r29.u32.y, r10.u32.y
+	vadd.MOV 30.u32.xy, r29.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV 30.u32.zw, #0
+
+	vmul.MOV r30.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 31.u32.xyzw, 30.u32.xyzw /* no spill */
+
+	TEX r3.f32.xyzw, _, 31.i32.xyzw, r30.i32.xxxx, _
+
+	vmul.MOV r31.f32.xyzw, r3.f32.xyzw /* no spill */
+
+	vmul.ADD R24.i32.xy, r29.i32.xy, #vec2(1, 0)
+	vadd.MOV 32.u32.xy, R24.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV 32.u32.zw, #0
+
+	vmul.MOV r32.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 33.u32.xyzw, 32.u32.xyzw /* no spill */
+
+	TEX 4.f32.yz, _, 33.i32.yz, r32.i32.xx, _
+
+	vmul.MOV r33.f32.yz, 4.f32.yz /* no spill */
+
+	vmul.MOV 34.u32.x, 11.u32.w
+	sadd.MOV 34.u32.y, r10.u32.z
+	vadd.MOV r34.u32.xy, 34.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV r34.u32.zw, #0
+
+	vmul.MOV 35.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV r35.u32.xyzw, r34.u32.xyzw /* no spill */
+
+	TEX r4.f32.xyzw, _, r35.i32.xyzw, 35.i32.xxxx, _
+
+	vmul.MOV 36.f32.xyzw, r4.f32.xyzw /* no spill */
+
+	ST.128 _, 36.u32.xyzw, _, _, _ /* no spill */
+
+	vmul.ADD r36.i32.xyzw, 34.i32.xyxy, #vec4(1, 0, 2, 0)
+	vadd.MOV 37.u32.xy, r36.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV 37.u32.zw, #0
+
+	vmul.MOV r37.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 38.u32.xyzw, 37.u32.xyzw /* no spill */
+
+	TEX 5.f32.xyzw, _, 38.i32.xyzw, r37.i32.xxxx, _
+
+	vmul.MOV r38.f32.xyzw, 5.f32.xyzw /* no spill */
+
+	ST.128 _, r38.u32.xyzw, _, _, _ /* no spill */
+
+	vadd.MOV 39.u32.xy, r36.u32.zw
+	smul.MOV 12.u32.x, #0
+	lut.MOV 39.u32.zw, #0
+
+	vmul.MOV r39.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 40.u32.xyzw, 39.u32.xyzw /* no spill */
+
+	TEX r5.f32.xyzw, _, 40.i32.xyzw, r39.i32.xxxx, _
+
+	vmul.MOV r40.f32.xyzw, r5.f32.xyzw /* no spill */
+
+	ST.128 _, r40.u32.xyzw, _, _, _ /* no spill */
+
+	vmul.ADD 41.i32.xyzw, 34.i32.xyxy, #vec4(3, 0, 4, 0)
+	vadd.MOV r41.u32.xy, 41.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV r41.u32.zw, #0
+
+	vmul.MOV 42.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV r42.u32.xyzw, r41.u32.xyzw /* no spill */
+
+	TEX 6.f32.xyzw, _, r42.i32.xyzw, 42.i32.xxxx, _
+
+	vmul.MOV 43.f32.xyzw, 6.f32.xyzw /* no spill */
+
+	ST.128 _, 43.u32.xyzw, _, _, _ /* no spill */
+
+	vadd.MOV r43.u32.xy, 41.u32.zw
+	smul.MOV 12.u32.x, #0
+	lut.MOV r43.u32.zw, #0
+
+	vmul.MOV 44.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV r44.u32.xyzw, r43.u32.xyzw /* no spill */
+
+	TEX r6.f32.xyzw, _, r44.i32.xyzw, 44.i32.xxxx, _
+
+	vmul.MOV 45.f32.xyzw, r6.f32.xyzw /* no spill */
+
+	ST.128 _, 45.u32.xyzw, _, _, _ /* no spill */
+
+	vadd.I2F r45.f32.x, r13.i32.y, #0 /* no spill */
+	smul.CMP.ne R31.b32.w, 11.i32.x, #255 /* no spill */
+	brx.cond.false goto -> block(2)
+
+} ->  block1  block2  from { }
+
+block1: {
+	sadd.ADD R24.i32.x, 10.i32.y, #5
+	smul.ADD 46.i32.x, R24.i32.x, 29.i32.y
+
+	vmul.AND r46.u32.x, 46.u32.x, #1023
+	sadd.LSR r46.u32.y, 46.u32.x, #10
+	vadd.MOV 47.u32.xy, r46.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV 47.u32.zw, #0
+
+	vmul.MOV r47.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 48.u32.xyzw, 47.u32.xyzw /* no spill */
+
+	TEX 7.f32.xyzw, _, 48.i32.xyzw, r47.i32.xxxx, _
+
+	vmul.ADD R24.i32.xy, r46.i32.xy, #vec2(1, 0)
+	vadd.MOV r48.u32.xy, R24.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV r48.u32.zw, #0
+
+	vmul.MOV 49.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV r49.u32.xyzw, r48.u32.xyzw /* no spill */
+
+	TEX r5.f32.xyzw, _, r49.i32.xyzw, 49.i32.xxxx, _
+
+	vmul.MOV r40.f32.xyzw, r5.f32.xyzw /* no spill */
+
+	lut.MOV 50.f32.xyzw, 7.f32.xyzw /* no spill */
+	brx.cond.always goto -> block(3)
+
+} ->  block3  from { block0 }
+
+block2: {
+	LD.128 r50.u32.xyzw, _, _, _, _ /* no spill */
+
+	lut.MOV 50.u32.xyzw, r50.u32.xyzw
+
+} ->  block3  from { block0 }
+
+block3: {
+	LD.128 51.u32.xyzw, _, _, _, _ /* no spill */
+
+	LD.128 r51.u32.xyzw, _, _, _, _ /* no spill */
+
+	vmul.FMIN 52.f32.xy, 50.f32.zw, 51.f32.zw
+	vadd.FMAX r52.f32.xy, 50.f32.xy, r51.f32.xy
+
+	vmul.AND R24.u32.xyzw, 26.u32.yyxx, #vec4(0x4, 0x8, 0x2, 0x10)
+	vadd.CMP.ne 53.b32.xyzw, R24.i32.xyzw, #0
+
+	vmul.AND r53.f32.xy, 53.b32.xy, #vec2(0x3F800000, 0x3F800000)
+	vadd.CMP.eq 54.b32.xy, r26.i32.yx, #0
+
+	vmul.FMUL R24.f32.xy, r53.f32.xy, #16384
+	sadd.MOV R31.u32.w, 54.u32.x
+	vadd.FCSEL.scalar r54.u32.xy, R24.f32.xy, R24.f32.xy, R31.b32.wx
+
+	vmul.FMAX 55.f32.xy, r52.f32.xy, 52.f32.xy
+	vadd.FADD r55.f32.xy, 55.f32.xy, r54.f32.xy
+
+	vmul.CMP.ne 56.b32.xy, r26.i32.zw, #0
+	vadd.AND r56.f32.xy, 56.b32.xy, #vec2(0x3F800000, 0x3F800000)
+
+	vmul.FMUL R24.f32.xy, r56.f32.xy, #16384
+	sadd.MOV R31.u32.w, 54.u32.x
+	vadd.FCSEL.scalar 57.u32.xy, R24.f32.xy, R24.f32.xy, R31.b32.wx
+
+	vadd.CMP.eq r57.b32.xyzw, r26.i32.yyyy, #vec4(1, 2, 3, 4)
+
+	vadd.FADD 58.f32.xyzw, 55.f32.xxyy, #vec4(-2, 2, -2, 2)
+
+	vmul.FMUL r58.f32.xyzw, r53.f32.yxyx, #16384
+	sadd.MOV R31.u32.w, r57.u32.w
+	vadd.FADD 59.f32.xy, 55.f32.xx, r58.f32.yw
+	smul.FCSEL.scalar r59.u32.x, 58.f32.w, r55.f32.y, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.w
+	vadd.FADD 60.f32.xy, r52.f32.xy, 57.f32.xy
+	smul.FCSEL.scalar r60.u32.x, 59.f32.y, r55.f32.x, R31.b32.w
+
+	vmul.FMUL 61.f32.xyzw, r56.f32.yxyx, #16384
+	sadd.MOV R31.u32.w, r57.u32.w
+	vadd.FADD r61.f32.xy, r52.f32.xx, 61.f32.yw
+	smul.FCSEL.scalar 62.u32.x, 58.f32.z, 60.f32.y, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.w
+	smul.FCSEL.scalar r62.u32.x, r61.f32.y, 60.f32.x, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.z
+	vadd.FADD 63.f32.xy, 55.f32.yy, r58.f32.xz
+	smul.FCSEL.scalar r63.u32.x, 58.f32.y, r60.f32.x, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.z
+	smul.FCSEL.scalar 64.u32.x, 63.f32.y, r59.f32.x, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.z
+	vadd.FADD r64.f32.xy, r52.f32.yy, 61.f32.xz
+	smul.FCSEL.scalar 65.u32.x, 58.f32.x, r62.f32.x, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.z
+	smul.FCSEL.scalar r65.u32.x, r64.f32.y, 62.f32.x, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.y
+	vadd.FADD 66.f32.xyzw, r52.f32.xxyy, #vec4(2, -2, 2, -2)
+	smul.FCSEL.scalar r66.u32.x, 59.f32.x, r63.f32.x, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.y
+	smul.FCSEL.scalar 67.u32.x, 66.f32.w, r65.f32.x, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.y
+	smul.FCSEL.scalar r67.u32.x, 66.f32.z, 64.f32.x, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.y
+	smul.FCSEL.scalar 68.u32.x, r61.f32.x, 65.f32.x, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.x
+	smul.FCSEL.scalar r68.u32.x, 66.f32.y, 68.f32.x, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.x
+	smul.FCSEL.scalar 69.u32.x, 66.f32.x, r66.f32.x, R31.b32.w
+
+	sadd.MOV R31.u32.w, r57.u32.x
+	smul.FCSEL.scalar 69.u32.y, 63.f32.x, r67.f32.x, R31.b32.x
+
+	sadd.MOV R31.u32.w, r57.u32.x
+	smul.FCSEL.scalar r68.u32.y, r64.f32.x, 67.f32.x, R31.b32.x
+
+	vadd.FADD r69.f32.xy, 69.f32.xy, r68.f32.xy
+
+	LD_ATTR.f32 70.u32.xy, _, _, _, _
+
+	vmul.FMUL R24.f32.xy, 70.f32.xy, r69.f32.xy
+	vadd.FADD r70.f32.xy, r68.f32.xy, R24.f32.xy
+
+	LD.128 71.u32.xyw, _, _, _, _ /* no spill */
+
+	vmul.FMUL R24.f32.xyw, 71.f32.xyw, r70.f32.xxx
+	vadd.FADD r71.f32.xyw, R24.f32.xyw, 21.f32.xyw
+
+	vmul.FMUL R24.f32.xyw, 19.f32.xyw, r70.f32.yyy
+	vadd.FADD 72.f32.xyw, r71.f32.xyw, R24.f32.xyw
+
+	vadd.FADD r72.f32.xy, r33.f32.yz, r31.f32.zw
+
+	vadd.FADD 73.f32.xy, r72.f32.xy, r31.f32.xy
+
+	vmul.FMAX R24.f32.xy, 72.f32.xy, r33.f32.yz
+	vadd.FMIN r73.f32.xy, R24.f32.xy, 73.f32.xy
+	smul.AND 74.u32.z, 53.u32.w, #0x0
+
+	vmul.FMUL R24.f32.xy, r23.f32.xy, r73.f32.xx
+	sadd.MOV r74.u32.z, 74.u32.z
+	vadd.FADD 75.f32.xy, R24.f32.xy, r28.f32.xy
+	smul.MOV 74.u32.w, #1
+	lut.FMUL r75.f32.xy, r25.f32.xy, r73.f32.yy
+
+	vmul.MOV r74.u32.w, #0
+	sadd.MOV R31.u32.w, 54.u32.y
+	vadd.FCSEL.scalar 76.u32.xy, r74.f32.zw, 74.f32.zw, R31.b32.wy
+
+	vadd.FADD r76.f32.xy, r31.f32.xy, r33.f32.yz
+
+	vadd.FADD 77.f32.xy, 75.f32.xy, r75.f32.xy
+
+	sadd.MOV R31.u32.w, 53.u32.z
+	vadd.FCSEL.scalar r77.u32.xy, r73.f32.xy, 72.f32.xy, R31.b32.wz
+
+	vmul.FMUL R24.f32.xy, r76.f32.xy, 72.f32.ww
+	vadd.FADD 78.f32.xy, r77.f32.xy, R24.f32.xy
+
+	sadd.MOV R31.u32.w, 53.u32.z
+	vadd.FCSEL.scalar r78.u32.xy, 77.f32.xy, r70.f32.xy, R31.b32.wz
+	lut.FMUL 79.f32.xyzw, U4.f32.xyzw, 78.f32.yyyy
+
+	vmul.FMUL R24.f32.xyzw, U3.f32.xyzw, 78.f32.xxxx
+	vadd.FADD r79.f32.xyzw, R24.f32.xyzw, 79.f32.xyzw
+	smul.FMUL 80.f32.x, r45.f32.x, 72.f32.w
+	lut.MOV r80.u32.x, 14.u32.z
+
+	vmul.FMUL R24.f32.xyzw, U5.f32.xyzw, 80.f32.xxxx
+	sadd.LSR r80.u32.y, r13.u32.z, #10
+	vadd.FADD 81.f32.xyzw, r79.f32.xyzw, R24.f32.xyzw
+	lut.MOV r81.u32.xy, r80.u32.xy
+
+	vmul.FMUL R24.f32.xyzw, U6.f32.xyzw, 72.f32.wwww
+	vadd.FADD 82.f32.xyzw, 81.f32.xyzw, R24.f32.xyzw
+	smul.MOV 12.u32.x, #0
+	lut.MOV r81.u32.zw, #0
+
+	vmul.MOV r82.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 83.u32.xyzw, r81.u32.xyzw /* no spill */
+
+	TEX r7.f32.xyzw, _, 83.i32.xyzw, r82.i32.xxxx, _
+
+	vmul.MOV r83.f32.xyzw, r7.f32.xyzw /* no spill */
+
+	LD.128 84.u32.xyzw, _, _, _, _ /* no spill */
+
+	LD.128 r84.u32.xyzw, _, _, _, _ /* no spill */
+
+	vmul.FMUL R24.f32.xy, r78.f32.xy, 84.f32.xy
+	vadd.FADD 85.f32.xy, R24.f32.xy, r84.f32.zw
+
+	vadd.ADD r85.i32.xyzw, r13.i32.zzzz, #vec4(1, 2, 3, 4)
+
+	LD.128 86.u32.xyzw, _, _, _, _ /* no spill */
+
+	LD.128 r86.u32.xyzw, _, _, _, _ /* no spill */
+
+	vmul.AND 87.u32.xyzw, r85.u32.xyzw, #1023
+	vadd.LSR r87.u32.xyzw, r85.u32.xyzw, #10
+	lut.FMUL 88.f32.xyzw, 86.f32.xyzw, r86.f32.xyxy
+
+	LD.128 r88.u32.xyzw, _, _, _, _ /* no spill */
+
+	vmul.MOV R24.u32.x, 87.u32.x
+	sadd.MOV R24.u32.y, r87.u32.x
+	vadd.FADD 89.f32.xyzw, 88.f32.xyzw, r88.f32.zwzw
+	lut.MOV r89.u32.xy, R24.u32.xy
+
+	LD.128 90.u32.xyzw, _, _, _, _ /* no spill */
+
+	LD.128 r90.u32.xyzw, _, _, _, _ /* no spill */
+
+	LD.128 91.u32.xyzw, _, _, _, _ /* no spill */
+
+	vmul.FMUL R24.f32.xyzw, 90.f32.xyzw, r90.f32.xyxy
+	vadd.FADD r91.f32.xyzw, R24.f32.xyzw, 91.f32.zwzw
+	smul.MOV 12.u32.x, #0
+	lut.MOV r89.u32.zw, #0
+
+	vmul.MOV 92.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV r92.u32.xyzw, r89.u32.xyzw /* no spill */
+
+	TEX 8.f32.xyz, _, r92.i32.xyz, 92.i32.xxx, _
+
+	vmul.MOV R31.u32.xyzw, 56.u32.xyyy
+	sadd.MOV R24.u32.x, #0
+	vadd.FCSEL.vector 93.u32.xy, #vec2(-0, -0), R24.f32.xx, R31.b32.xy
+
+	vmul.FMIN r93.f32.xy, 89.f32.xy, 89.f32.zw
+	vadd.FMIN 94.f32.xy, r91.f32.xy, r91.f32.zw
+
+	vmul.FMAX R24.f32.xy, r93.f32.xy, 94.f32.xy
+	vadd.FADD r94.f32.xy, R24.f32.xy, 93.f32.xy
+	smul.MOV 95.u32.y, r87.u32.y
+	lut.MOV 95.u32.x, 87.u32.y
+
+	vmul.MOV r95.u32.xy, 95.u32.xy
+	vadd.FMAX 96.f32.xy, 89.f32.xy, 89.f32.zw
+	smul.MOV 12.u32.x, #0
+	lut.MOV r95.u32.zw, #0
+
+	vmul.MOV r96.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 97.u32.xyzw, r95.u32.xyzw /* no spill */
+
+	TEX r8.f32.xyzw, _, 97.i32.xyzw, r96.i32.xxxx, _
+
+	vmul.MOV r97.f32.xyzw, r8.f32.xyzw /* no spill */
+
+	vadd.FMAX 98.f32.xy, r91.f32.xy, r91.f32.zw
+	lut.FRCP r98.f32.x, 82.f32.w, #0
+
+	vadd.FMIN 99.f32.xy, 96.f32.xy, 98.f32.xy
+	smul.FMAX r99.f32.x, r98.f32.x, #63488
+
+	vmul.AND R24.u32.xy, #vec2(0x41200000, 0x41200000), 53.u32.xy
+	sadd.FMIN 100.f32.x, r99.f32.x, #30720
+	vadd.FADD r94.f32.zw, 99.f32.xy, R24.f32.xy
+	lut.FMUL r100.f32.xyz, 82.f32.xyz, 100.f32.xxx
+
+	vmul.FMUL R24.f32.xyz, r100.f32.xyz, U1.f32.xyz
+	sadd.MOV 101.u32.x, 87.u32.z
+	vadd.FADD r101.f32.xyz, R24.f32.xyz, U2.f32.xyz
+	smul.MOV r101.u32.w, 100.u32.x
+	lut.MOV 101.u32.y, r87.u32.z
+
+	ST_VARY.f32 _, r101.f32.xyzw, _, _, _
+
+	vadd.MOV 102.u32.xy, 101.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV 102.u32.zw, #0
+
+	ST_VARY.u32 _, r94.u32.xyzw, _, _, _
+
+	vmul.MOV r102.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV 103.u32.xyzw, 102.u32.xyzw /* no spill */
+
+	TEX 9.f32.xyzw, _, 103.i32.xyzw, r102.i32.xxxx, _
+
+	vmul.MOV r103.f32.xyzw, 9.f32.xyzw /* no spill */
+
+	vadd.FADD 104.f32.xy, 85.f32.xy, r93.f32.xy
+
+	LD.128 r104.u32.xyzw, _, _, _, _ /* no spill */
+
+	vmul.MOV 105.u32.zw, 85.u32.xy
+	vadd.FADD 105.f32.xy, 104.f32.xy, 8.f32.xy
+	smul.MOV r105.u32.x, 87.u32.w
+	lut.MOV 106.u32.xyzw, r104.u32.xyzw
+
+	ST_VARY.f32 _, 106.f32.xyzw, _, _, _
+	ST_VARY.f32 _, 105.f32.xyzw, _, _, _
+
+	sadd.MOV r105.u32.y, r87.u32.w
+	vadd.MOV r106.u32.xy, r105.u32.xy
+	smul.MOV 12.u32.x, #0
+	lut.MOV r106.u32.zw, #0
+
+	vmul.MOV 107.u32.x, 12.u32.x /* no spill */
+
+	vmul.MOV r107.u32.xyzw, r106.u32.xyzw /* no spill */
+
+	TEX r9.f32.xyzw, _, r107.i32.xyzw, 107.i32.xxxx, _
+
+	vadd.I2F 108.f32.xy, U0.i32.xy, #0
+	lut.FRCP r108.f32.x, r83.f32.x, #0
+
+	lut.FRCP 109.f32.x, 108.f32.x, #0
+
+	lut.FRCP r108.f32.y, r83.f32.y, #0
+
+	vmul.FMUL r109.f32.xy, r83.f32.zw, r108.f32.xy
+	lut.FRCP 109.f32.y, 108.f32.y, #0
+
+	LD.128 110.u32.xyzw, _, _, _, _ /* no spill */
+
+	vmul.FMUL r110.f32.xyzw, 110.f32.xyzw, 109.f32.xyxy
+	sadd.MOV 111.u32.x, 8.u32.z
+	vadd.FADD 111.f32.yz, r109.f32.xy, #47104
+	smul.MOV 111.u32.w, r110.u32.x
+	lut.MOV 76.u32.zw, r108.u32.xy
+
+	ST_VARY.u32 _, 111.u32.xyzw, _, _, _
+	ST_VARY.s32 _, 76.i32.xyzw, _, _, _
+
+	LD.128 r111.u32.xyzw, _, _, _, _ /* no spill */
+
+	vadd.FADD 112.f32.xyzw, r111.f32.xyzw, #vec4(0.5, 0.5, 0.5, 0.5)
+
+	vadd.FADD r112.f32.xy, r93.f32.xy, r97.f32.xy
+
+	vadd.FADD 113.f32.xyz, r112.f32.xyy, r103.f32.xyw
+	lut.MOV r113.u32.xyz, r110.u32.yzw
+
+	vmul.FMUL R24.f32.xyzw, 112.f32.xyzw, 109.f32.xyxy
+	vadd.MOV 114.u32.xyz, R24.u32.yzw
+	smul.MOV 114.u32.w, 113.u32.x
+	lut.MOV r113.u32.w, R24.u32.x
+
+	ST_VARY.u32 _, 114.u32.xyzw, _, _, _
+	ST_VARY.u32 _, r113.u32.xyzw, _, _, _
+
+	vadd.FADD r114.f32.xy, r112.f32.xy, r97.f32.zw
+
+	vadd.FADD 115.f32.xyz, r114.f32.xyy, r9.f32.xyw
+	smul.MOV r115.u32.x, 113.u32.z
+
+	vmul.MOV r115.u32.yz, r103.u32.zw
+	sadd.MOV 116.u32.x, 113.u32.y
+	vadd.FADD 116.f32.w, r114.f32.x, r103.f32.z
+	smul.MOV r115.u32.w, 115.u32.x
+	lut.MOV 116.u32.yz, r103.u32.xy
+
+	ST_VARY.u32 _, r115.u32.xyzw, _, _, _
+	ST_VARY.u32 _, 116.u32.xyzw, _, _, _
+
+	vadd.FADD r116.f32.w, r112.f32.x, r9.f32.z
+
+	vmul.MOV 117.u32.yz, r9.u32.zw
+	vadd.MOV r116.u32.yz, r9.u32.xy
+	smul.MOV r116.u32.x, 115.u32.y
+	lut.MOV 117.u32.x, 115.u32.z
+
+	ST_VARY.u32 _, 117.u32.xyzz, _, _, _
+	ST_VARY.u32 _, r116.u32.xyzw, _, _, _
+
+} from { block1 block2 }
+
+LD_ATTR.s32 PC_SP.xyzw, 0.x + 0x1, 0.x
+
+LSR.i32 R31.xyz, PC_SP.xwy, <10, 9, 10>
+uconstants 0xA, 0x9, 0x0, 0x0
+
+AND.i32 R31, PC_SP.zxwy, <0xFF, 0x3FF, 0x1FF, 0x3FF>
+uconstants 0xFF, 0x3FF, 0x1FF, 0x0
+
+MOV.i32 TMP0.x, TMP0.x, PC_SP.y
+MOV.i32 TMP0.y, TMP0.x, PC_SP.x
+MOV.i32 R31.xy, TMP0.xx, TMP0.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.xyz.i32, texture4, isampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31.xyz, TMP0.xxx, PC_SP
+
+AND.i32 R31.xyz, PC_SP.xxz, <0x3FFFFF, 0x7F, 0x3FF>
+SHL.i32 R31.x, PC_SP.y, #3
+uconstants 0x3FFFFF, 0x7F, 0x3FF, 0x0
+
+LSR.i32 R31.y, PC_SP.x, #7
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.xyw.f32, texture1, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31.xyw, TMP0.xxx, PC_SP
+
+ST.128 AL1.xyw, LOCAL_STORAGE_PTR.u64.x + 0x50
+
+ADD.i32 R31, PC_SP.xyxy, <1, 0, 3, 0>
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+uconstants 0x1, 0x0, 0x3, 0x0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.xyw.f32, texture1, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31.xyw, TMP0.xxx, PC_SP
+
+MOV.i32 R31.xy, TMP0.xx, PC_SP.zw
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.xyw.f32, texture1, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31.xyw, TMP0.xxx, PC_SP
+
+ADD.i32 R31, PC_SP.xyxy, <4, 0, 5, 0>
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+uconstants 0x4, 0x0, 0x5, 0x0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.xy.f32, texture1, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31.xy, TMP0.xx, PC_SP
+
+MOV.i32 R31.xy, TMP0.xx, PC_SP.zw
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.xy.f32, texture1, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31.xy, TMP0.xx, PC_SP
+
+ASR.i32 R31.xyz, PC_SP.zzz, <24, 16, 8>
+uconstants 0x18, 0x10, 0x8, 0x0
+
+AND.i32 R31, PC_SP.yzyy, <0xFF, 0xFF, 0x1, 0x2>
+uconstants 0xFF, 0x1, 0x2, 0x0
+
+ADD.i32 TMP0.xy, PC_SP.xy, <7, 0>
+MOV.i32 R31.xy, TMP0.xx, TMP0.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+uconstants 0x7, 0x0, 0x0, 0x0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.xy.f32, texture1, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31.xy, TMP0.xx, PC_SP
+
+SHL.i32 R31.xy, PC_SP.zx, #1
+
+MOV.i32 R31.x, TMP0.x, PC_SP.x
+MOV.i32 R31.y, TMP0.x, PC_SP.y
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.f32, texture2, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+ADD.i32 TMP0.xy, PC_SP.xy, <1, 0>
+MOV.i32 R31.xy, TMP0.xx, TMP0.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+uconstants 0x1, 0x0, 0x0, 0x0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.yz.f32, texture2, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31.yz, TMP0.xx, PC_SP
+
+MOV.i32 R31.x, TMP0.x, PC_SP.w
+MOV.i32 R31.y, TMP0.x, PC_SP.z
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+ST.128 AL1, LOCAL_STORAGE_PTR.u64.x + 0x30
+
+ADD.i32 R31, PC_SP.xyxy, <1, 0, 2, 0>
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+uconstants 0x1, 0x0, 0x2, 0x0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+ST.128 AL1, LOCAL_STORAGE_PTR.u64.x + 0x20
+
+MOV.i32 R31.xy, TMP0.xx, PC_SP.zw
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+ST.128 AL1, LOCAL_STORAGE_PTR.u64.x
+
+ADD.i32 R31, PC_SP.xyxy, <3, 0, 4, 0>
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+uconstants 0x3, 0x0, 0x4, 0x0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+ST.128 AL1, LOCAL_STORAGE_PTR.u64.x + 0x40
+
+MOV.i32 R31.xy, TMP0.xx, PC_SP.zw
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+ST.128 AL1, LOCAL_STORAGE_PTR.u64.x + 0x10
+
+I2F.f32 R31.x, PC_SP.y, #0
+CMP.ne.i32 R31.w, PC_SP.x, #255
+brx.reserved.cond.false +17 -> ldst
+
+ADD.i32 TMP0.x, PC_SP.y, #5
+ADD.i32 R31.x, TMP0.x, PC_SP.y
+
+AND.i32 R31.x, PC_SP.x, #1023
+LSR.i32 R31.y, PC_SP.x, #10
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d.ooo3 AL1.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+ADD.i32 TMP0.xy, PC_SP.xy, <1, 0>
+MOV.i32 R31.xy, TMP0.xx, TMP0.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+uconstants 0x1, 0x0, 0x0, 0x0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+brx.reserved.cond.always +2 -> ldst
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x30
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x20
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x20
+
+FMIN.f32 R31.xy, PC_SP.zw, PC_SP.zw
+FMAX.f32 R31.xy, PC_SP.xy, PC_SP.xy
+
+AND.i32 TMP0, PC_SP.yyxx, <0x4, 0x8, 0x2, 0x10>
+CMP.ne.i32 R31, TMP0, #0
+uconstants 0x4, 0x8, 0x2, 0x10
+
+AND.i32 R31.xy, PC_SP.xy, <0x3F800000, 0x3F800000>
+CMP.eq.i32 R31.xy, PC_SP.yx, #0
+uconstants 0x3F800000, 0x0, 0x0, 0x0
+
+FMUL.f32 TMP0.xy, PC_SP.xy, #2
+MOV.i32 R31.w, TMP0.w, PC_SP.x
+FCSEL.scalar.f32 R31.xy, TMP0.xy.neg, TMP0.xy
+
+FMAX.f32 R31.xy, PC_SP.xy, PC_SP.xy
+FADD.f32 R31.xy, PC_SP.xy, PC_SP.xy
+
+CMP.ne.i32 R31.xy, PC_SP.zw, #0
+AND.i32 R31.xy, PC_SP.xy, <0x3F800000, 0x3F800000>
+uconstants 0x3F800000, 0x0, 0x0, 0x0
+
+FMUL.f32 TMP0.xy, PC_SP.xy, #2
+MOV.i32 R31.w, TMP0.w, PC_SP.x
+FCSEL.scalar.f32 R31.xy, TMP0.xy, TMP0.xy.neg
+
+CMP.eq.i32 R31, PC_SP.yyyy, <1, 2, 3, 4>
+uconstants 0x1, 0x2, 0x3, 0x4
+
+FADD.f32 R31, PC_SP.xxyy, <-2, 2, -2, 2>
+uconstants 0xC0000000, 0x40000000, 0x0, 0x0
+
+FMUL.f32 R31, PC_SP.yxyx, #2
+MOV.i32 R31.w, TMP0.w, PC_SP.w
+FADD.f32 R31.xy, PC_SP.xx, PC_SP.yw.neg
+FCSEL.scalar.f32 R31.x, PC_SP.w, PC_SP.y
+
+MOV.i32 R31.w, TMP0.w, PC_SP.w
+FADD.f32 R31.xy, PC_SP.xy, PC_SP.xy
+FCSEL.scalar.f32 R31.x, PC_SP.y, PC_SP.x
+
+FMUL.f32 R31, PC_SP.yxyx, #2
+MOV.i32 R31.w, TMP0.w, PC_SP.w
+FADD.f32 R31.xy, PC_SP.xx, PC_SP.yw
+FCSEL.scalar.f32 R31.x, PC_SP.z, PC_SP.y
+
+MOV.i32 R31.w, TMP0.w, PC_SP.w
+FCSEL.scalar.f32 R31.x, PC_SP.y, PC_SP.x
+
+MOV.i32 R31.w, TMP0.w, PC_SP.z
+FADD.f32 R31.xy, PC_SP.yy, PC_SP.xz
+FCSEL.scalar.f32 R31.x, PC_SP.y, PC_SP.x
+
+MOV.i32 R31.w, TMP0.w, PC_SP.z
+FCSEL.scalar.f32 R31.x, PC_SP.y, PC_SP.x
+
+MOV.i32 R31.w, TMP0.w, PC_SP.z
+FADD.f32 R31.xy, PC_SP.yy, PC_SP.xz.neg
+FCSEL.scalar.f32 R31.x, PC_SP.x, PC_SP.x
+
+MOV.i32 R31.w, TMP0.w, PC_SP.z
+FCSEL.scalar.f32 R31.x, PC_SP.y, PC_SP.x
+
+MOV.i32 R31.w, TMP0.w, PC_SP.y
+FADD.f32 R31, PC_SP.xxyy, <2, -2, 2, -2>
+FCSEL.scalar.f32 R31.x, PC_SP.x, PC_SP.x
+uconstants 0x40000000, 0xC0000000, 0x0, 0x0
+
+MOV.i32 R31.w, TMP0.w, PC_SP.y
+FCSEL.scalar.f32 R31.x, PC_SP.w, PC_SP.x
+
+MOV.i32 R31.w, TMP0.w, PC_SP.y
+FCSEL.scalar.f32 R31.x, PC_SP.z, PC_SP.x
+
+MOV.i32 R31.w, TMP0.w, PC_SP.y
+FCSEL.scalar.f32 R31.x, PC_SP.x, PC_SP.x
+
+MOV.i32 R31.w, TMP0.w, PC_SP.x
+FCSEL.scalar.f32 R31.x, PC_SP.y, PC_SP.x
+
+MOV.i32 R31.w, TMP0.w, PC_SP.x
+FCSEL.scalar.f32 R31.x, PC_SP.x, PC_SP.x
+
+MOV.i32 R31.w, TMP0.w, PC_SP.x
+FCSEL.scalar.f32 R31.y, PC_SP.x, PC_SP.x
+
+MOV.i32 R31.w, TMP0.w, PC_SP.x
+FCSEL.scalar.f32 R31.y, PC_SP.x, PC_SP.x
+
+FADD.f32 R31.xy, PC_SP.xy, PC_SP.xy.neg
+
+LD_ATTR.f32 PC_SP.xy~~, 0.x, 0.x
+
+FMUL.f32 TMP0.xy, PC_SP.xy, PC_SP.xy
+FADD.f32 R31.xy, PC_SP.xy, TMP0.xy
+
+LD.128 PC_SP.xy~w, LOCAL_STORAGE_PTR.u64.x + 0x50
+
+FMUL.f32 TMP0.xyw, PC_SP, PC_SP.xxx
+FADD.f32 R31.xyw, TMP0, PC_SP
+
+FMUL.f32 TMP0.xyw, PC_SP, PC_SP.yyy
+FADD.f32 R31.xyw, PC_SP, TMP0
+
+FADD.f32 R31.xy, PC_SP.yz, PC_SP.zw
+
+FADD.f32 R31.xy, PC_SP.xy, PC_SP.xy.neg
+
+FMAX.f32 TMP0.xy, PC_SP.xy, PC_SP.yz
+FMIN.f32 R31.xy, TMP0.xy, PC_SP.xy
+AND.i32 R31.z, PC_SP.w, #0x1
+uconstants 0x1, 0x0, 0x0, 0x0
+
+FMUL.f32 TMP0.xy, PC_SP, PC_SP.xx
+MOV.i32 R31.z, TMP0.x, PC_SP.z
+FADD.f32 R31.xy, TMP0, PC_SP
+MOV.i32 R31.w, TMP0.x, #1
+FMUL.f32 R31.xy, PC_SP, PC_SP.yy
+
+MOV.i32 R31.w, TMP0.x, #0
+MOV.i32 R31.w, TMP0.w, PC_SP.y
+FCSEL.scalar.f32 R31.xy, PC_SP.zw, PC_SP.zw
+
+FADD.f32 R31.xy, PC_SP.xy, PC_SP.yz.neg
+
+FADD.f32 R31.xy, PC_SP, PC_SP
+
+MOV.i32 R31.w, TMP0.w, PC_SP.z
+FCSEL.scalar.f32 R31.xy, PC_SP.xy, PC_SP.xy
+
+FMUL.f32 TMP0.xy, PC_SP.xy, PC_SP.ww
+FADD.f32 R31.xy, PC_SP.xy, TMP0.xy
+
+MOV.i32 R31.w, TMP0.w, PC_SP.z
+FCSEL.scalar.f32 R31.xy, PC_SP.xy, PC_SP.xy
+FMUL.f32 R31, U4, PC_SP.yyyy
+
+FMUL.f32 TMP0, U3, PC_SP.xxxx
+FADD.f32 R31, TMP0, PC_SP
+FMUL.f32 R31.x, PC_SP.x, PC_SP.w
+MOV.i32 R31.x, TMP0.x, PC_SP.z
+
+FMUL.f32 TMP0, U5, PC_SP.xxxx
+LSR.i32 R31.y, PC_SP.z, #10
+FADD.f32 R31, PC_SP, TMP0
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+
+FMUL.f32 TMP0, U6, PC_SP.wwww
+FADD.f32 R31, PC_SP, TMP0
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x40
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x40
+
+FMUL.f32 TMP0.xy, PC_SP.xy, PC_SP.xy
+FADD.f32 R31.xy, TMP0.xy, PC_SP.zw
+
+ADD.i32 R31, PC_SP.zzzz, <1, 2, 3, 4>
+uconstants 0x1, 0x2, 0x3, 0x4
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x30
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x40
+
+AND.i32 R31, PC_SP, #1023
+LSR.i32 R31, PC_SP, #10
+FMUL.f32 R31, PC_SP, PC_SP.xyxy
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x40
+
+MOV.i32 TMP0.x, TMP0.x, PC_SP.x
+MOV.i32 TMP0.y, TMP0.x, PC_SP.x
+FADD.f32 R31, PC_SP, PC_SP.zwzw
+MOV.i32 R31.xy, TMP0.xx, TMP0.xy
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x20
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x40
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x40
+
+FMUL.f32 TMP0, PC_SP, PC_SP.xyxy
+FADD.f32 R31, TMP0, PC_SP.zwzw
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d.ooo6 AL1.xyz.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31, TMP0.xxxx, PC_SP.xyyy
+MOV.i32 TMP0.x, TMP0.x, #0
+FCSEL.vector.f32 R31.xy, <-0, -0>, TMP0.xx
+uconstants 0x80000000, 0xC1200000, 0x0, 0x0
+
+FMIN.f32 R31.xy, PC_SP.xy, PC_SP.zw
+FMIN.f32 R31.xy, PC_SP.xy, PC_SP.zw
+
+FMAX.f32 TMP0.xy, PC_SP.xy, PC_SP.xy
+FADD.f32 R31.xy, TMP0.xy, PC_SP.xy
+MOV.i32 R31.y, TMP0.x, PC_SP.y
+MOV.i32 R31.x, TMP0.x, PC_SP.y
+
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+FMAX.f32 R31.xy, PC_SP.xy, PC_SP.zw
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+FMAX.f32 R31.xy, PC_SP.xy, PC_SP.zw
+FRCP.f32 R31.x, PC_SP.w, #0
+
+FMIN.f32 R31.xy, PC_SP.xy, PC_SP.xy
+FMAX.f32 R31.x, PC_SP.x, #-32768
+
+ANDNOT.i32 TMP0.xy, <0x41200000, 0x41200000>, PC_SP.xy
+FMIN.f32 R31.x, PC_SP.x, #32768
+FADD.f32 R31.zw, PC_SP.xy, TMP0.xy
+FMUL.f32 R31.xyz, PC_SP.xyz, PC_SP.xxx
+uconstants 0x41200000, 0x0, 0x0, 0x0
+
+FMUL.f32 TMP0.xyz, PC_SP.xyz, U1.xyz
+MOV.i32 R31.x, TMP0.x, PC_SP.z
+FADD.f32 R31.xyz, TMP0.xyz, U2.xyz
+MOV.i32 R31.w, TMP0.x, PC_SP.x
+MOV.i32 R31.y, TMP0.x, PC_SP.z
+
+ST_VARY.f32 AL1, 0.x, 0.x
+
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+ST_VARY.u32 AL1, 0.x + 0x2, 0.x
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d AL1.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+FADD.f32 R31.xy, PC_SP.xy, PC_SP.xy.neg
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x + 0x10
+
+MOV.i32 R31.zw, TMP0.xx, PC_SP.xy
+FADD.f32 R31.xy, PC_SP.xy, PC_SP.xy.neg
+MOV.i32 R31.x, TMP0.x, PC_SP.w
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+ST_VARY.f32 AL1, 0.x + 0x3, 0.x
+ST_VARY.f32 AL1, 0.x + 0x1, 0.x
+
+MOV.i32 R31.y, TMP0.x, PC_SP.w
+MOV.i32 R31.xy, TMP0.xx, PC_SP.xy
+MOV.i32 R31.x, TMP0.x, #0
+MOV.i32 R31.zw, TMP0.xx, #0
+
+MOV.i32 R31.x, TMP0.x, PC_SP
+
+MOV.i32 R31, TMP0.xxxx, PC_SP
+
+TEX_FETCH.vtx.2d.ooo14 AL1.f32, texture3, fsampler0, R1.32, lod = R1.x.32, 
+
+I2F.f32 R31.xy, U0.xy, #0
+FRCP.f32 R31.x, PC_SP.x, #0
+
+FRCP.f32 R31.x, PC_SP.x, #0
+
+FRCP.f32 R31.y, PC_SP.y, #0
+
+FMUL.f32 R31.xy, PC_SP.zw, PC_SP.xy
+FRCP.f32 R31.y, PC_SP.y, #0
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x
+
+FMUL.f32 R31, PC_SP, PC_SP.xyxy
+MOV.i32 R31.x, TMP0.x, PC_SP.z
+FADD.f32 R31.yz, PC_SP.xy, #-0.5
+MOV.i32 R31.w, TMP0.x, PC_SP.x
+MOV.i32 R31.zw, TMP0.xx, PC_SP.xy
+
+ST_VARY.u32 AL1, 0.x + 0x5, 0.x
+ST_VARY.s32 AL1, 0.x + 0x4, 0.x
+
+LD.128 PC_SP.xyzw, LOCAL_STORAGE_PTR.u64.x
+
+FADD.f32 R31, PC_SP, <0.5, 0.5, -0.5, -0.5>
+uconstants 0x3F000000, 0xBF000000, 0x0, 0x0
+
+FADD.f32 R31.xy, PC_SP.xy, PC_SP.xy
+
+FADD.f32 R31.xyz, PC_SP.xyy, PC_SP.xyw
+MOV.i32 R31.xyz, TMP0.xxx, PC_SP.yzw
+
+FMUL.f32 TMP0, PC_SP, PC_SP.xyxy
+MOV.i32 R31.xyz, TMP0.xxx, TMP0.yzw
+MOV.i32 R31.w, TMP0.x, PC_SP.x
+MOV.i32 R31.w, TMP0.x, TMP0.x
+
+ST_VARY.u32 AL1, 0.x + 0x7, 0.x
+ST_VARY.u32 AL1, 0.x + 0x6, 0.x
+
+FADD.f32 R31.xy, PC_SP.xy, PC_SP.zw
+
+FADD.f32 R31.xyz, PC_SP.xyy, PC_SP.xyw.neg
+MOV.i32 R31.x, TMP0.x, PC_SP.z
+
+MOV.i32 R31.yz, TMP0.xx, PC_SP.zw
+MOV.i32 R31.x, TMP0.x, PC_SP.y
+FADD.f32 R31.w, PC_SP.x, PC_SP.z.neg
+MOV.i32 R31.w, TMP0.x, PC_SP.x
+MOV.i32 R31.yz, TMP0.xx, PC_SP.xy
+
+ST_VARY.u32 AL1, 0.x + 0x9, 0.x
+ST_VARY.u32 AL1, 0.x + 0x8, 0.x
+
+FADD.f32 R31.w, PC_SP.x, PC_SP.z
+
+MOV.i32 R31.yz, TMP0.xx, PC_SP.zw
+MOV.i32 R31.yz, TMP0.xx, PC_SP.xy
+MOV.i32 R31.x, TMP0.x, PC_SP.y
+MOV.i32 R31.x, TMP0.x, PC_SP.z
+
+ST_VARY.u32 AL1.xyzz, 0.x + 0xB, 0.x
+ST_VARY.u32 AL1, 0.x + 0xA, 0.x
+
+MESA: info: shader: MESA_SHADER_FRAGMENT
+MESA: info: source_blake3: {0x6cfed75a, 0x2fc20588, 0x8b43c1bb, 0xe56cc430, 0xcdef9d9b, 0x8c353e21, 0xc4028db3, 0x267e47b6}
+MESA: info: name: GLSL8
+MESA: info: prev_stage: MESA_SHADER_VERTEX
+MESA: info: num_textures: 1
+MESA: info: num_ubos: 2
+MESA: info: inputs_read: 32-42
+MESA: info: outputs_written: 4
+MESA: info: textures_used: 0x00000000'00000000'00000000'00000001
+MESA: info: samplers_used: 0x00000001
+MESA: info: max_subgroup_size: 128
+MESA: info: min_subgroup_size: 1
+MESA: info: api_subgroup_size_draw_uniform: true
+MESA: info: bit_sizes_float: 0x30
+MESA: info: bit_sizes_int: 0x21
+MESA: info: first_ubo_is_default_ubo: true
+MESA: info: known_interpolation_qualifiers: true
+MESA: info: flrp_lowered: true
+MESA: info: needs_coarse_quad_helper_invocations: true
+MESA: info: inputs: 11
+MESA: info: outputs: 1
+MESA: info: uniforms: 1
+MESA: info: decl_var uniform INTERP_MODE_NONE none lowp sampler2D sColor0 (1, 0, 0)
+MESA: info: decl_var uniform INTERP_MODE_NONE none vec4 gl_FbWposYTransform (0, 0, 0)
+MESA: info: decl_var shader_in INTERP_MODE_SMOOTH none highp vec4 VARYING_SLOT_VAR0 (VARYING_SLOT_VAR0.xyzw, 0, 0)
+MESA: info: decl_var shader_in INTERP_MODE_FLAT none highp uvec4 VARYING_SLOT_VAR1 (VARYING_SLOT_VAR1.xyzw, 1, 0)
+MESA: info: decl_var shader_in INTERP_MODE_FLAT none mediump vec4 VARYING_SLOT_VAR2 (VARYING_SLOT_VAR2.xyzw, 2, 0)
+MESA: info: decl_var shader_in INTERP_MODE_FLAT none mediump ivec4 VARYING_SLOT_VAR3 (VARYING_SLOT_VAR3.xyzw, 3, 0)
+MESA: info: decl_var shader_in INTERP_MODE_FLAT none highp uvec4 VARYING_SLOT_VAR4 (VARYING_SLOT_VAR4.xyzw, 4, 0)
+MESA: info: decl_var shader_in INTERP_MODE_FLAT none highp uvec4 VARYING_SLOT_VAR5 (VARYING_SLOT_VAR5.xyzw, 5, 0)
+MESA: info: decl_var shader_in INTERP_MODE_FLAT none highp uvec4 VARYING_SLOT_VAR6 (VARYING_SLOT_VAR6.xyzw, 6, 0)
+MESA: info: decl_var shader_in INTERP_MODE_FLAT none highp uvec4 VARYING_SLOT_VAR7 (VARYING_SLOT_VAR7.xyzw, 7, 0)
+MESA: info: decl_var shader_in INTERP_MODE_FLAT none highp uvec4 VARYING_SLOT_VAR8 (VARYING_SLOT_VAR8.xyzw, 8, 0)
+MESA: info: decl_var shader_in INTERP_MODE_FLAT none highp uvec4 VARYING_SLOT_VAR9 (VARYING_SLOT_VAR9.xyzw, 9, 0)
+MESA: info: decl_var shader_in INTERP_MODE_FLAT none highp uvec3 VARYING_SLOT_VAR10 (VARYING_SLOT_VAR10.xyz, 10, 0)
+MESA: info: decl_var shader_out INTERP_MODE_NONE none highp vec4 oFragColor (FRAG_RESULT_DATA0.xyzw, 0, 0)
+MESA: info: decl_var ubo INTERP_MODE_NONE none vec4[1] uniform_0 (0, 0, 0)
+MESA: info: decl_function main () (entrypoint)
+MESA: info: 
+MESA: info: impl main {
+MESA: info:     block b0:    // preds:
+MESA: info:     32    %246 = @decl_reg (num_components=4, num_array_elems=0, bit_size=32, divergent=1)
+MESA: info:     32    %241 = @decl_reg (num_components=4, num_array_elems=0, bit_size=32, divergent=1)
+MESA: info:     32    %236 = @decl_reg (num_components=4, num_array_elems=0, bit_size=32, divergent=1)
+MESA: info:     32    %231 = @decl_reg (num_components=4, num_array_elems=0, bit_size=32, divergent=1)
+MESA: info:     32    %226 = @decl_reg (num_components=4, num_array_elems=0, bit_size=32, divergent=1)
+MESA: info:     32    %221 = @decl_reg (num_components=4, num_array_elems=0, bit_size=32, divergent=1)
+MESA: info:     32    %215 = @decl_reg (num_components=4, num_array_elems=0, bit_size=32, divergent=1)
+MESA: info:     32    %209 = @decl_reg (num_components=4, num_array_elems=0, bit_size=32, divergent=1)
+MESA: info:     32    %204 = @decl_reg (num_components=4, num_array_elems=0, bit_size=32, divergent=1)
+MESA: info:     32    %199 = @decl_reg (num_components=2, num_array_elems=0, bit_size=32, divergent=1)
+MESA: info:     32    %195 = @decl_reg (num_components=2, num_array_elems=0, bit_size=32, divergent=1)
+MESA: info:     32x2    %6 = @load_barycentric_pixel (interp_mode=INTERP_MODE_SMOOTH)
+MESA: info:     32      %0 = load_const (0x00000000)
+MESA: info:     32x4    %7 = @load_interpolated_input (%6, %0 (0x0)) (base=0, component=0, dest_type=float32, io location=VARYING_SLOT_VAR0 slots=1)  // VARYING_SLOT_VAR0
+MESA: info:     32x2   %11 = fneg %7.zw
+MESA: info:     32x4    %9 = @load_input (%0 (0x0)) (base=1, range=1, component=0, dest_type=uint32, io location=VARYING_SLOT_VAR1 slots=1)  // VARYING_SLOT_VAR1
+MESA: info:     32x2   %12 = fadd %9.xy, %11
+MESA: info:     32x2   %14 = fneg %9.zw
+MESA: info:     32x2   %15 = fadd %7.zw, %14
+MESA: info:     32x2   %16 = fmax %12, %15 // preserve:inf,nan
+MESA: info:     32x2  %194 = mov %7.zw
+MESA: info:     32x2   %17 = @ddx (%194) (fp-fast-math)
+MESA: info:     32x2   %18 = fabs %17 // preserve:inf
+MESA: info:     32x4    %1 = @load_ubo (%0 (0x0), %0 (0x0)) (access=none, align_mul=1073741824, align_offset=0, range_base=0, range=16)
+MESA: info:     32x2   %19 = fmul %194, %1.xx
+MESA: info:     32x2   %20 = @ddy (%19) (fp-fast-math)
+MESA: info:     32x2   %21 = fabs %20 // preserve:inf
+MESA: info:     32x2   %22 = fadd %18, %21
+MESA: info:     32x2  %196 = frcp %22.xx
+MESA: info:                  @store_reg (%196, %195) (base=0, wrmask=x, legacy_fsat=0)
+MESA: info:     32x2  %197 = frcp %22.yy
+MESA: info:                  @store_reg (%197, %195) (base=0, wrmask=y, legacy_fsat=0)
+MESA: info:     32x2  %198 = @load_reg (%195) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2   %27 = fmul %16, %198
+MESA: info:     32     %28 = fmax %27.x, %27.y // preserve:inf,nan
+MESA: info:     32     %30 = fneg %28
+MESA: info:     32     %23 = load_const (0x3f000000 = 0.500000)
+MESA: info:     32     %31 = fadd %23 (0.500000), %30
+MESA: info:     32     %32 = fsat %31 // preserve:inf,nan
+MESA: info:     32      %3 = load_const (0x3f800000 = 1.000000)
+MESA: info:     32x4    %4 = @load_input (%0 (0x0)) (base=3, range=1, component=0, dest_type=int32, io location=VARYING_SLOT_VAR3 slots=1 mediump)  // VARYING_SLOT_VAR3
+MESA: info:     32x2    %5 = ine32 %4.yx, %0 (0x0).xx
+MESA: info:     32     %33 = b32fcsel_mdg %5.x, %32, %3 (1.000000)
+MESA: info:     32x4    %2 = @load_input (%0 (0x0)) (base=2, range=1, component=0, dest_type=float32, io location=VARYING_SLOT_VAR2 slots=1 mediump)  // VARYING_SLOT_VAR2
+MESA: info:     32x4   %34 = fmul %2, %33.xxxx
+MESA: info:     32x2   %37 = fmul %7.xy, %4.zw
+MESA: info:     32x2   %38 = fclamp_pos %37 // preserve:inf,nan
+MESA: info:     32x2   %39 = fmin %38, %23 (0.500000).xx // preserve:inf,nan
+MESA: info:     32x4   %36 = @load_input (%0 (0x0)) (base=4, range=1, component=0, dest_type=uint32, io location=VARYING_SLOT_VAR4 slots=1)  // VARYING_SLOT_VAR4
+MESA: info:     32x2   %41 = fneg %36.yz
+MESA: info:     32x2   %42 = fadd %37, %41
+MESA: info:     32x2   %43 = fclamp_pos %42 // preserve:inf,nan
+MESA: info:     32x2   %44 = fadd %39, %43
+MESA: info:     32x4   %45 = @load_input (%0 (0x0)) (base=5, range=1, component=0, dest_type=uint32, io location=VARYING_SLOT_VAR5 slots=1)  // VARYING_SLOT_VAR5
+MESA: info:     32x2  %200 = mov %36.wx
+MESA: info:                  @store_reg (%200, %199) (base=0, wrmask=x, legacy_fsat=0)
+MESA: info:     32x2  %201 = mov %45.xx
+MESA: info:                  @store_reg (%201, %199) (base=0, wrmask=y, legacy_fsat=0)
+MESA: info:     32x2  %203 = @load_reg (%199) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2   %48 = fneg %203
+MESA: info:     32x2   %49 = fadd %45.yz, %48
+MESA: info:     32x2   %50 = fmul %44, %49
+MESA: info:     32x2  %202 = @load_reg (%199) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2   %51 = fadd %202, %50
+MESA: info:     32x4   %52 = @load_input (%0 (0x0)) (base=6, range=1, component=0, dest_type=uint32, io location=VARYING_SLOT_VAR6 slots=1)  // VARYING_SLOT_VAR6
+MESA: info:     32x4  %205 = mov %45.wxxx
+MESA: info:                  @store_reg (%205, %204) (base=0, wrmask=x, legacy_fsat=0)
+MESA: info:     32x4  %206 = mov %52.xxyz
+MESA: info:                  @store_reg (%206, %204) (base=0, wrmask=yzw, legacy_fsat=0)
+MESA: info:     32x4  %207 = @load_reg (%204) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2   %54 = fmax %51, %207.xy // preserve:inf,nan
+MESA: info:     32x4  %208 = @load_reg (%204) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2   %55 = fmin %54, %208.zw // preserve:inf,nan
+MESA: info:     16x4   %56 = (float16)tex %55 (coord), 0 (texture), 0 (sampler), 2D
+MESA: info:     32     %57 = f2f32 %56.x
+MESA: info:     32     %59 = fadd %57, %57
+MESA: info:     32     %61 = fneg %59
+MESA: info:     32     %62 = fadd %3 (1.000000), %61
+MESA: info:     32     %63 = fmul %36.x, %62
+MESA: info:     32     %64 = fadd %57, %63
+MESA: info:     32x2   %65 = fmul %22.yx, %22.yx
+MESA: info:     32     %66 = fadd %65.x, %65.y
+MESA: info:     32     %67 = fmul %23 (0.500000), %66
+MESA: info:     32     %68 = frsq %67
+MESA: info:     32x4   %69 = @load_input (%0 (0x0)) (base=7, range=1, component=0, dest_type=uint32, io location=VARYING_SLOT_VAR7 slots=1)  // VARYING_SLOT_VAR7
+MESA: info:     32     %79 = fneg %69.y // preserve:inf
+MESA: info:     32     %80 = fadd %52.w, %79 // preserve:inf
+MESA: info:     32x3   %81 = fmul %69.yyz, %69.xyz // preserve:inf
+MESA: info:     32     %82 = fneg %81.x // preserve:inf
+MESA: info:     32     %83 = fmul %69.z, %80 // preserve:inf
+MESA: info:     32     %85 = fneg %83 // preserve:inf
+MESA: info:     32     %86 = fadd %82, %85 // preserve:inf
+MESA: info:     32x4   %71 = @load_input (%0 (0x0)) (base=8, range=1, component=0, dest_type=uint32, io location=VARYING_SLOT_VAR8 slots=1)  // VARYING_SLOT_VAR8
+MESA: info:     32     %87 = fneg %71.z // preserve:inf
+MESA: info:     32     %88 = fadd %71.x, %87 // preserve:inf
+MESA: info:     32     %89 = fmul %71.y, %88 // preserve:inf
+MESA: info:     32     %91 = fmul %71.z, %69.w
+MESA: info:     32     %92 = fneg %89 // preserve:inf
+MESA: info:     32     %93 = fadd %91, %92 // preserve:inf
+MESA: info:     32x4   %73 = @load_input (%0 (0x0)) (base=9, range=1, component=0, dest_type=uint32, io location=VARYING_SLOT_VAR9 slots=1)  // VARYING_SLOT_VAR9
+MESA: info:     32     %94 = fadd %71.w, %73.y
+MESA: info:     32x3   %95 = fmul %73.yyz, %73.xyz
+MESA: info:     32     %96 = fmul %73.z, %94
+MESA: info:     32     %97 = fadd %95.x, %96
+MESA: info:     32x3   %75 = @load_input (%0 (0x0)) (base=10, range=1, component=0, dest_type=uint32, io location=VARYING_SLOT_VAR10 slots=1)  // VARYING_SLOT_VAR10
+MESA: info:     32     %98 = fadd %75.x, %75.z
+MESA: info:     32     %99 = fmul %75.y, %98
+MESA: info:     32    %100 = fmul %75.z, %73.w // preserve:inf
+MESA: info:     32    %102 = fneg %100 // preserve:inf
+MESA: info:     32    %103 = fadd %99, %102 // preserve:inf
+MESA: info:     32x2  %105 = fneg %69.yz
+MESA: info:     32x4  %210 = mov %52.wxxx
+MESA: info:                  @store_reg (%210, %209) (base=0, wrmask=x, legacy_fsat=0)
+MESA: info:     32x4  %211 = mov %69.xxyz
+MESA: info:                  @store_reg (%211, %209) (base=0, wrmask=yzw, legacy_fsat=0)
+MESA: info:     32x4  %213 = @load_reg (%209) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2  %106 = fadd %213.xy, %105
+MESA: info:     32x4  %216 = mov %71.wxxx
+MESA: info:                  @store_reg (%216, %215) (base=0, wrmask=x, legacy_fsat=0)
+MESA: info:     32x4  %217 = mov %73.xxyz
+MESA: info:                  @store_reg (%217, %215) (base=0, wrmask=yzw, legacy_fsat=0)
+MESA: info:     32x4  %218 = @load_reg (%215) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2  %107 = fadd %218.xy, %218.zw
+MESA: info:     32    %108 = load_const (0x358637bd = 0.000001)
+MESA: info:     32x2  %109 = fmax %81.yz, %108 (0.000001).xx // preserve:inf,nan
+MESA: info:     32x4  %233 = frcp %109.xxxx
+MESA: info:                  @store_reg (%233, %231) (base=0, wrmask=z, legacy_fsat=0)
+MESA: info:     32x4  %234 = frcp %109.yyyy
+MESA: info:                  @store_reg (%234, %231) (base=0, wrmask=w, legacy_fsat=0)
+MESA: info:     32x2  %112 = fmul %71.yz, %71.yz
+MESA: info:     32x2  %113 = fmax %112, %108 (0.000001).xx // preserve:inf,nan
+MESA: info:     32x4  %238 = frcp %113.xxxx
+MESA: info:                  @store_reg (%238, %236) (base=0, wrmask=z, legacy_fsat=0)
+MESA: info:     32x4  %239 = frcp %113.yyyy
+MESA: info:                  @store_reg (%239, %236) (base=0, wrmask=w, legacy_fsat=0)
+MESA: info:     32x2  %116 = fmax %95.yz, %108 (0.000001).xx // preserve:inf,nan
+MESA: info:     32x4  %243 = frcp %116.xxxx
+MESA: info:                  @store_reg (%243, %241) (base=0, wrmask=z, legacy_fsat=0)
+MESA: info:     32x4  %244 = frcp %116.yyyy
+MESA: info:                  @store_reg (%244, %241) (base=0, wrmask=w, legacy_fsat=0)
+MESA: info:     32x2  %119 = fmul %75.yz, %75.yz
+MESA: info:     32x2  %120 = fmax %119, %108 (0.000001).xx // preserve:inf,nan
+MESA: info:     32x4  %248 = frcp %120.xxxx
+MESA: info:                  @store_reg (%248, %246) (base=0, wrmask=z, legacy_fsat=0)
+MESA: info:     32x4  %249 = frcp %120.yyyy
+MESA: info:                  @store_reg (%249, %246) (base=0, wrmask=w, legacy_fsat=0)
+MESA: info:     32x2  %126 = fneg %194
+MESA: info:     32x4  %212 = @load_reg (%209) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x4  %232 = fadd %212.xyxx, %126.xyxx
+MESA: info:                  @store_reg (%232, %231) (base=0, wrmask=xy, legacy_fsat=0)
+MESA: info:     32x2  %128 = fneg %194
+MESA: info:     32x4  %222 = mov %69.wxxx
+MESA: info:                  @store_reg (%222, %221) (base=0, wrmask=x, legacy_fsat=0)
+MESA: info:     32x4  %223 = mov %71.xxyz
+MESA: info:                  @store_reg (%223, %221) (base=0, wrmask=yzw, legacy_fsat=0)
+MESA: info:     32x4  %224 = @load_reg (%221) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2  %129 = fadd %224.xy, %128
+MESA: info:     32x2  %124 = load_const (0xbf800000, 0x3f800000) = (-1.000000, 1.000000)
+MESA: info:     32x4  %237 = fmul %129.xyxx, %124 (-1.000000, 1.000000).xyxx
+MESA: info:                  @store_reg (%237, %236) (base=0, wrmask=xy, legacy_fsat=0)
+MESA: info:     32x4  %219 = @load_reg (%215) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2  %132 = fneg %219.xy
+MESA: info:     32x4  %242 = fadd %194.xyxx, %132.xyxx
+MESA: info:                  @store_reg (%242, %241) (base=0, wrmask=xy, legacy_fsat=0)
+MESA: info:     32x2  %134 = fneg %194
+MESA: info:     32x4  %227 = mov %73.wxxx
+MESA: info:                  @store_reg (%227, %226) (base=0, wrmask=x, legacy_fsat=0)
+MESA: info:     32x4  %228 = mov %75.xxyz
+MESA: info:                  @store_reg (%228, %226) (base=0, wrmask=yzw, legacy_fsat=0)
+MESA: info:     32x4  %229 = @load_reg (%226) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2  %135 = fadd %229.xy, %134
+MESA: info:     32x2  %125 = load_const (0x3f800000, 0xbf800000) = (1.000000, -1.000000)
+MESA: info:     32x4  %247 = fmul %135.xyxx, %125 (1.000000, -1.000000).xyxx
+MESA: info:                  @store_reg (%247, %246) (base=0, wrmask=xy, legacy_fsat=0)
+MESA: info:     32x4  %214 = @load_reg (%209) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2  %137 = fmul %214.zw, %194.yx // preserve:inf
+MESA: info:     32x2  %138 = fneg %137 // preserve:inf
+MESA: info:     32    %139 = fneg %137.y // preserve:inf
+MESA: info:     32    %140 = fadd %138.x, %139 // preserve:inf
+MESA: info:     32x4  %123 = load_const (0x358637bd, 0x358637bd, 0x3f800000, 0x3f800000) = (0.000001, 0.000001, 1.000000, 1.000000)
+MESA: info:     32    %141 = flt32 %86, %140 // preserve:inf
+MESA: info:     32x4  %235 = @load_reg (%231) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x4  %143 = b32fcsel_mdg %141.xxxx, %235, %123 (0.000001, 0.000001, 1.000000, 1.000000)
+MESA: info:     32x4  %225 = @load_reg (%221) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2  %144 = fmul %225.zw, %194.yx // preserve:inf
+MESA: info:     32    %146 = fneg %144.x // preserve:inf
+MESA: info:     32    %147 = fadd %144.y, %146 // preserve:inf
+MESA: info:     32    %148 = flt32 %93, %147 // preserve:inf
+MESA: info:     32x4  %240 = @load_reg (%236) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x4  %150 = b32fcsel_mdg %148.xxxx, %240, %143
+MESA: info:     32x4  %220 = @load_reg (%215) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2  %151 = fmul %194.yx, %220.zw
+MESA: info:     32    %152 = fadd %151.x, %151.y
+MESA: info:     32    %153 = flt32 %97, %152 // preserve:inf
+MESA: info:     32x4  %245 = @load_reg (%241) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x4  %155 = b32fcsel_mdg %153.xxxx, %245, %150
+MESA: info:     32x4  %230 = @load_reg (%226) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x2  %156 = fmul %194.yx, %230.zw // preserve:inf
+MESA: info:     32    %158 = fneg %156.y // preserve:inf
+MESA: info:     32    %159 = fadd %156.x, %158 // preserve:inf
+MESA: info:     32    %160 = flt32 %103, %159 // preserve:inf
+MESA: info:     32x4  %250 = @load_reg (%246) (base=0, legacy_fabs=0, legacy_fneg=0)
+MESA: info:     32x4  %162 = b32fcsel_mdg %160.xxxx, %250, %155
+MESA: info:     32x2  %163 = fmul %162.xy, %162.zw
+MESA: info:     32x2  %164 = fadd %163, %163
+MESA: info:     32x2  %165 = fmul %162.yx, %163.yx
+MESA: info:     32    %166 = load_const (0xbf800000 = -1.000000)
+MESA: info:     32    %167 = fadd %165.x, %166 (-1.000000)
+MESA: info:     32    %168 = fadd %167, %165.y
+MESA: info:     32x2  %169 = fmul %164.yx, %164.yx
+MESA: info:     32    %170 = fadd %169.x, %169.y
+MESA: info:     32    %171 = frsq %170
+MESA: info:     32    %172 = fmul %168, %171
+MESA: info:     32x2  %173 = fneg %194
+MESA: info:     32x2  %174 = fadd %106, %173
+MESA: info:     32x2  %176 = fneg %107
+MESA: info:     32x2  %177 = fadd %194, %176
+MESA: info:     32x2  %178 = fmax %174, %177 // preserve:inf,nan
+MESA: info:     32    %179 = fmax %178.x, %178.y // preserve:inf,nan
+MESA: info:     32    %180 = fmax %172, %179 // preserve:inf,nan
+MESA: info:     32    %182 = fadd %180, %180
+MESA: info:     32    %183 = fmul %36.x, %182
+MESA: info:     32    %184 = fneg %180 // preserve:inf
+MESA: info:     32    %185 = fadd %183, %184 // preserve:inf
+MESA: info:     32    %186 = fmul %185, %68
+MESA: info:     32    %188 = fneg %186
+MESA: info:     32    %189 = fadd %23 (0.500000), %188
+MESA: info:     32    %190 = fsat %189 // preserve:inf,nan
+MESA: info:     32x4  %191 = fmul %34, %64.xxxx
+MESA: info:     32x4  %192 = fmul %191, %190.xxxx
+MESA: info:     32x4  %193 = b32fcsel_mdg %5.yyyy, %192.xxxx, %192
+MESA: info:                  @store_output (%193, %0 (0x0)) (base=0, range=1, wrmask=xyzw, component=0, src_type=float32, io location=FRAG_RESULT_DATA0 slots=1, xfb())  // oFragColor
+MESA: info:                  // succs: b1
+MESA: info:     block b1:
+MESA: info: }
+MESA: info: 

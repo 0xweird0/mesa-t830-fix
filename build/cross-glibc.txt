@@ -1,0 +1,20 @@
+[binaries]
+c = 'aarch64-linux-gnu-gcc'
+cpp = 'aarch64-linux-gnu-g++'
+ar = 'aarch64-linux-gnu-gcc-ar'
+strip = 'aarch64-linux-gnu-strip'
+pkg-config = 'pkgconf'
+[built-in options]
+c_args = ['--sysroot=/sysroot', '-mcpu=cortex-a53']
+cpp_args = ['--sysroot=/sysroot', '-mcpu=cortex-a53']
+c_link_args = ['--sysroot=/sysroot', '-static-libgcc']
+cpp_link_args = ['--sysroot=/sysroot', '-static-libgcc', '-static-libstdc++']
+[properties]
+sys_root = '/sysroot'
+pkg_config_libdir = '/sysroot/usr/lib/aarch64-linux-gnu/pkgconfig:/sysroot/usr/share/pkgconfig'
+needs_exe_wrapper = true
+[host_machine]
+system = 'linux'
+cpu_family = 'aarch64'
+cpu = 'cortex-a53'
+endian = 'little'

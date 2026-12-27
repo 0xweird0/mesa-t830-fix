@@ -1,0 +1,30 @@
+diff --git a/src/panfrost/compiler/midgard/compiler.h b/src/panfrost/compiler/midgard/compiler.h
+index 4757873673b9..7abe31b8c5ad 100644
+--- a/src/panfrost/compiler/midgard/compiler.h
++++ b/src/panfrost/compiler/midgard/compiler.h
+@@ -297,6 +297,10 @@ typedef struct compiler_context {
+ 
+    unsigned quadword_count;
+ 
++   /* Bundles inserted after scheduling (spilling) get IDs from their own
++    * range, so that they never alias each other or a scheduled bundle. */
++   unsigned inserted_bundle_count;
++
+    /* Bitmask of valid metadata */
+    unsigned metadata;
+ 
+diff --git a/src/panfrost/compiler/midgard/mir.c b/src/panfrost/compiler/midgard/mir.c
+index 0a36d1805251..87bd9144ae18 100644
+--- a/src/panfrost/compiler/midgard/mir.c
++++ b/src/panfrost/compiler/midgard/mir.c
+@@ -364,6 +364,10 @@ mir_bundle_for_op(compiler_context *ctx, const midgard_instruction *ins)
+ {
+    midgard_instruction *u = mir_upload_ins(ctx, ins);
+ 
++   /* Inserted after scheduling, so the scheduler did not assign an ID. RA
++    * relies on bundle IDs to tell bundles apart when spilling. */
++   u->bundle_id = (1u << 31) | ctx->inserted_bundle_count++;
++
+    midgard_bundle bundle = {
+       .tag = ins->type,
+       .instruction_count = 1,
